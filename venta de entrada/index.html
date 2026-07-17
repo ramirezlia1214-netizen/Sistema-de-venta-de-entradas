@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Entradas RD — Vive tus mejores momentos</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="css/style.css" />
+	</head>
+	<body>
+		<!-- ===================== NAVBAR ===================== -->
+		<header class="nav">
+			<a href="#inicio" class="nav__logo">
+				<span class="nav__logo-icono" aria-hidden="true">🎫</span>
+				Entradas<span class="nav__logo-acento">RD</span>
+			</a>
+
+			<nav class="nav__enlaces" aria-label="Navegación principal">
+				<a href="#inicio">Inicio</a>
+				<a href="#eventos">Eventos</a>
+				<a href="#categorias">Categorías</a>
+				<button type="button" id="btn-mis-entradas" class="nav__link-boton">
+					Mis Entradas
+				</button>
+			</nav>
+
+			<div class="nav__usuario-area">
+				<button type="button" id="btn-cuenta" class="btn btn--primario nav__cta">
+					Iniciar Sesión
+				</button>
+				<div id="menu-usuario" class="menu-usuario" hidden>
+					<button type="button" id="btn-menu-usuario" class="menu-usuario__nombre" aria-expanded="false"></button>
+					<div class="menu-usuario__panel" hidden>
+						<button type="button" id="btn-mis-entradas-menu">Mis Entradas</button>
+						<button type="button" id="btn-cerrar-sesion">Cerrar Sesión</button>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<!-- ===================== HERO / CARRUSEL ===================== -->
+		<section id="inicio" class="hero">
+			<div class="hero__fondo" aria-hidden="true">
+				<img
+					src="assets/images/hero-concierto.jpg"
+					alt=""
+					width="1820"
+					height="1024"
+					fetchpriority="high"
+				/>
+			</div>
+
+			<div class="hero__contenido" id="hero-slide">
+				<p class="hero__eyebrow">Plataforma oficial de venta de entradas</p>
+				<h1 class="hero__titulo">
+					Vive tus <span class="degradado">mejores momentos</span>
+				</h1>
+				<p class="hero__subtitulo" id="hero-subtitulo">
+					Compra tus entradas de forma rápida, segura y sin complicaciones.
+				</p>
+				<div class="hero__acciones">
+					<a href="#eventos" class="btn btn--primario btn--grande"
+						>Explorar Eventos</a
+					>
+				</div>
+				<ul class="hero__confianza">
+					<li>🛡️ Compra segura</li>
+					<li>⭐ Mejores eventos</li>
+					<li>🎧 Soporte 24/7</li>
+				</ul>
+			</div>
+
+			<button
+				type="button"
+				class="hero__flecha hero__flecha--izq"
+				id="hero-anterior"
+				aria-label="Anterior"
+			>
+				‹
+			</button>
+			<button
+				type="button"
+				class="hero__flecha hero__flecha--der"
+				id="hero-siguiente"
+				aria-label="Siguiente"
+			>
+				›
+			</button>
+			<div
+				class="hero__puntos"
+				id="hero-puntos"
+				role="tablist"
+				aria-label="Diapositivas destacadas"
+			></div>
+		</section>
+
+		<main>
+			<!-- ===================== BUSCADOR Y FILTROS ===================== -->
+			<section
+				id="categorias"
+				class="seccion-eventos"
+				aria-label="Buscar eventos"
+			>
+				<div class="filtros-header">
+					<div class="campo-busqueda">
+						<span aria-hidden="true">🔍</span>
+						<label for="input-busqueda" class="sr-only">Buscar evento</label>
+						<input
+							type="search"
+							id="input-busqueda"
+							placeholder="Buscar por nombre o recinto…"
+							autocomplete="off"
+						/>
+					</div>
+
+					<div class="grupo-derecho">
+						<label for="select-orden" class="sr-only">Ordenar por</label>
+						<select id="select-orden">
+							<option value="fecha-asc">Fecha (próximos primero)</option>
+							<option value="precio-asc">Precio (menor a mayor)</option>
+							<option value="precio-desc">Precio (mayor a menor)</option>
+						</select>
+
+						<button
+							type="button"
+							id="btn-favoritos"
+							class="btn-favoritos"
+							aria-pressed="false"
+						>
+							★ Favoritos
+						</button>
+					</div>
+				</div>
+
+				<div
+					class="pills-categoria"
+					id="pills-categoria"
+					role="tablist"
+					aria-label="Filtrar por categoría"
+				>
+					<button
+						type="button"
+						class="pill pill--activa"
+						data-categoria="todas"
+					>
+						Todos
+					</button>
+					<button type="button" class="pill" data-categoria="urbano">
+						Urbano
+					</button>
+					<button type="button" class="pill" data-categoria="concierto">
+						Conciertos
+					</button>
+					<button type="button" class="pill" data-categoria="festival">
+						Festivales
+					</button>
+					<button type="button" class="pill" data-categoria="teatro">
+						Teatro
+					</button>
+					<button type="button" class="pill" data-categoria="deportivo">
+						Deportes
+					</button>
+					<button type="button" class="pill" data-categoria="cine">Cine</button>
+				</div>
+			</section>
+
+			<p id="resultado-info" class="resultado-info" role="status"></p>
+
+			<!-- ===================== GRILLA DE EVENTOS ===================== -->
+			<section
+				id="eventos"
+				class="grilla-eventos"
+				aria-label="Listado de eventos"
+			>
+				<!-- Las tarjetas de evento se generan dinámicamente con JavaScript -->
+			</section>
+
+			<!-- ===================== FRANJA DE CONFIANZA ===================== -->
+			<section class="franja-confianza">
+				<span>🛡️ Compra Segura</span>
+				<span>⭐ Eventos Exclusivos</span>
+				<span>⚡ Fácil y Rápido</span>
+				<span>🎧 Soporte 24/7</span>
+				<span>📱 Disponible en Celular</span>
+			</section>
+		</main>
+
+		<!-- ===================== MODAL DE COMPRA (PASOS) ===================== -->
+		<div id="modal-compra" class="modal-overlay" hidden>
+			<div
+				class="modal modal--compra"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="modal-titulo"
+			>
+				<button
+					type="button"
+					class="modal__cerrar"
+					id="btn-cerrar-modal"
+					aria-label="Cerrar"
+				>
+					✕
+				</button>
+
+				<h2 id="modal-titulo" class="modal__titulo-app">
+					Información de compra
+				</h2>
+
+				<!-- Indicador de pasos -->
+				<ol class="stepper-nav" id="stepper-nav">
+					<li class="paso-nav" data-paso-nav="1">
+						<span class="paso-nav__num">1</span><span>Datos</span>
+					</li>
+					<li class="paso-nav" data-paso-nav="2">
+						<span class="paso-nav__num">2</span><span>Entradas</span>
+					</li>
+					<li class="paso-nav" data-paso-nav="3">
+						<span class="paso-nav__num">3</span><span>Pago</span>
+					</li>
+					<li class="paso-nav" data-paso-nav="4">
+						<span class="paso-nav__num">4</span><span>Confirmación</span>
+					</li>
+				</ol>
+
+				<form id="form-compra" novalidate>
+					<input type="hidden" id="form-evento-id" />
+
+					<!-- ---- Paso 1: Datos del comprador ---- -->
+					<div class="paso" data-paso="1">
+						<label for="select-tipo-cliente">Tipo de cliente</label>
+						<select id="select-tipo-cliente">
+							<option value="general">General</option>
+							<option value="estudiante">Estudiante (20% dto.)</option>
+							<option value="vip">VIP (20% dto.)</option>
+						</select>
+
+						<label for="input-nombre">Nombre completo</label>
+						<input
+							type="text"
+							id="input-nombre"
+							placeholder="Nombre y apellido"
+							required
+							minlength="3"
+						/>
+						<p class="error" id="error-nombre" role="alert"></p>
+
+						<label for="input-email">Correo electrónico</label>
+						<input
+							type="email"
+							id="input-email"
+							placeholder="nombre@correo.com"
+							required
+						/>
+						<p class="error" id="error-email" role="alert"></p>
+
+						<label for="input-telefono">Teléfono</label>
+						<input
+							type="tel"
+							id="input-telefono"
+							placeholder="809-123-4567"
+							required
+						/>
+						<p class="error" id="error-telefono" role="alert"></p>
+
+						<label class="check-terminos">
+							<input type="checkbox" id="check-terminos" required />
+							Acepto los términos y condiciones
+						</label>
+						<p class="error" id="error-terminos" role="alert"></p>
+
+						<button
+							type="button"
+							class="btn btn--primario btn--ancho boton-siguiente"
+							data-siguiente="2"
+						>
+							Continuar
+						</button>
+					</div>
+
+					<!-- ---- Paso 2: Selección de entradas ---- -->
+					<div class="paso" data-paso="2" hidden>
+						<div class="modal__evento" id="modal-evento-resumen"></div>
+
+						<fieldset class="fieldset-cantidad">
+							<legend>Cantidad de entradas</legend>
+							<div class="stepper">
+								<button
+									type="button"
+									id="btn-menos"
+									class="stepper__btn"
+									aria-label="Restar entrada"
+								>
+									−
+								</button>
+								<input
+									type="number"
+									id="input-cantidad"
+									min="1"
+									max="10"
+									value="1"
+									inputmode="numeric"
+								/>
+								<button
+									type="button"
+									id="btn-mas"
+									class="stepper__btn"
+									aria-label="Sumar entrada"
+								>
+									+
+								</button>
+							</div>
+							<p class="ayuda" id="ayuda-disponibles"></p>
+							<p class="error" id="error-cantidad" role="alert"></p>
+						</fieldset>
+
+						<fieldset>
+							<legend>Código promocional (opcional)</legend>
+							<div class="campo-promo">
+								<input
+									type="text"
+									id="input-promo"
+									placeholder="Ej: ESTUDIANTE10"
+									autocomplete="off"
+								/>
+								<button
+									type="button"
+									id="btn-aplicar-promo"
+									class="btn btn--secundario"
+								>
+									Aplicar
+								</button>
+							</div>
+							<p class="ayuda" id="mensaje-promo"></p>
+						</fieldset>
+
+						<div class="botonera-pasos">
+							<button
+								type="button"
+								class="btn btn--secundario boton-atras"
+								data-atras="1"
+							>
+								Atrás
+							</button>
+							<button
+								type="button"
+								class="btn btn--primario boton-siguiente"
+								data-siguiente="3"
+							>
+								Continuar
+							</button>
+						</div>
+					</div>
+
+					<!-- ---- Paso 3: Pago ---- -->
+					<div class="paso" data-paso="3" hidden>
+						<fieldset>
+							<legend>Método de pago</legend>
+							<div id="lista-metodos-pago" class="lista-metodos-pago"></div>
+							<p class="error" id="error-pago" role="alert"></p>
+							<p class="ayuda nota-simulacion">
+								Este es un proyecto académico: no se procesan pagos reales.
+							</p>
+						</fieldset>
+
+						<div class="resumen-total">
+							<div class="resumen-total__fila">
+								<span>Subtotal</span>
+								<span id="resumen-subtotal">RD$ 0</span>
+							</div>
+							<div
+								class="resumen-total__fila resumen-total__fila--descuento"
+								id="fila-descuento"
+								hidden
+							>
+								<span id="etiqueta-descuento">Descuento</span>
+								<span id="resumen-descuento">− RD$ 0</span>
+							</div>
+							<div class="resumen-total__fila">
+								<span>ITBIS (18%)</span>
+								<span id="resumen-itbis">RD$ 0</span>
+							</div>
+							<div class="resumen-total__fila resumen-total__fila--total">
+								<span>Total</span>
+								<span id="resumen-total">RD$ 0</span>
+							</div>
+						</div>
+
+						<div class="botonera-pasos">
+							<button
+								type="button"
+								class="btn btn--secundario boton-atras"
+								data-atras="2"
+							>
+								Atrás
+							</button>
+							<button
+								type="button"
+								class="btn btn--primario boton-siguiente"
+								data-siguiente="4"
+							>
+								Continuar
+							</button>
+						</div>
+					</div>
+
+					<!-- ---- Paso 4: Confirmación ---- -->
+					<div class="paso" data-paso="4" hidden>
+						<h3 class="paso__titulo-confirmacion">Revisa tu pedido</h3>
+						<div id="resumen-confirmacion" class="resumen-confirmacion"></div>
+
+						<div class="botonera-pasos">
+							<button
+								type="button"
+								class="btn btn--secundario boton-atras"
+								data-atras="3"
+							>
+								Atrás
+							</button>
+							<button type="submit" class="btn btn--primario">
+								Confirmar compra
+							</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- ===================== MODAL ÉXITO DE COMPRA ===================== -->
+		<div id="modal-ticket" class="modal-overlay" hidden>
+			<div
+				class="modal modal--exito"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="ticket-titulo"
+			>
+				<button
+					type="button"
+					class="modal__cerrar"
+					id="btn-cerrar-ticket"
+					aria-label="Cerrar"
+				>
+					✕
+				</button>
+				<div id="contenido-ticket"></div>
+			</div>
+		</div>
+		
+		<!-- ===================== MODAL MIS ENTRADAS ===================== -->
+		<div id="modal-historial" class="modal-overlay" hidden>
+			<div
+				class="modal"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="historial-titulo"
+			>
+				<button
+					type="button"
+					class="modal__cerrar"
+					id="btn-cerrar-historial"
+					aria-label="Cerrar"
+				>
+					✕
+				</button>
+				<h1 id="historial-titulo">Mis Entradas</h1>
+				<div id="lista-historial" class="lista-historial"></div>
+				<button
+					type="button"
+					id="btn-borrar-historial"
+					class="btn btn--peligro"
+				>
+					Borrar historial
+				</button>
+			</div>
+		</div>
+
+		<!-- ===================== MODAL DE CUENTA (INICIAR SESIÓN / REGISTRARSE) ===================== -->
+		<div id="modal-cuenta" class="modal-overlay" hidden>
+			<div
+				class="modal modal--cuenta"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="cuenta-titulo"
+			>
+				<button
+					type="button"
+					class="modal__cerrar"
+					id="btn-cerrar-cuenta"
+					aria-label="Cerrar"
+				>
+					✕
+				</button>
+
+				<div class="auth-tabs" role="tablist">
+					<button type="button" class="auth-tab auth-tab--activo" id="tab-login" role="tab" aria-selected="true">
+						Iniciar Sesión
+					</button>
+					<button type="button" class="auth-tab" id="tab-registro" role="tab" aria-selected="false">
+						Registrarse
+					</button>
+				</div>
+
+				<p class="auth-subtitulo">Necesitás una cuenta para comprar entradas.</p>
+
+				<form id="form-login" class="form-auth" novalidate>
+					<label for="login-email">Correo electrónico</label>
+					<input
+						type="text"
+						id="login-email"
+						placeholder="nombre@correo.com"
+						required
+						autocomplete="email"
+					/>
+					<p class="error" id="error-login-email" role="alert"></p>
+
+					<label for="login-password">Contraseña</label>
+					<input
+						type="password"
+						id="login-password"
+						placeholder="Tu contraseña"
+						required
+						autocomplete="current-password"
+					/>
+					<p class="error" id="error-login-password" role="alert"></p>
+					<p class="error" id="error-login-general" role="alert"></p>
+
+					<button type="submit" class="btn btn--primario btn--ancho">
+						Iniciar Sesión
+					</button>
+				</form>
+
+				<form id="form-registro" class="form-auth" novalidate hidden>
+					<label for="registro-nombre">Nombre completo</label>
+					<input
+						type="text"
+						id="registro-nombre"
+						placeholder="Nombre y apellido"
+						required
+						minlength="3"
+						autocomplete="name"
+					/>
+					<p class="error" id="error-registro-nombre" role="alert"></p>
+
+					<label for="registro-email">Correo electrónico</label>
+					<input
+						type="text"
+						id="registro-email"
+						placeholder="nombre@correo.com"
+						required
+						autocomplete="email"
+					/>
+					<p class="error" id="error-registro-email" role="alert"></p>
+
+					<label for="registro-password">Contraseña</label>
+					<input
+						type="password"
+						id="registro-password"
+						placeholder="Cualquier contraseña"
+						required
+						autocomplete="new-password"
+					/>
+					<p class="error" id="error-registro-password" role="alert"></p>
+
+				<label for="registro-confirmar">Confirmar contraseña</label>
+					<input
+						type="password"
+						id="registro-confirmar"
+						placeholder="Repetí tu contraseña"
+						required
+						autocomplete="new-password"
+					/>
+					<p class="error" id="error-registro-confirmar" role="alert"></p>
+					<p class="error" id="error-registro-general" role="alert"></p>
+
+					<button type="submit" class="btn btn--primario btn--ancho">
+						Crear Cuenta
+					</button>
+				</form>
+			</div>
+		</div>
+
+		<div id="region-anuncios" class="sr-only" aria-live="polite"></div>
+		<div id="toast" class="toast" hidden></div>
+
+		<footer class="pie">
+			<p>
+				© EntradasRD — Realizado po Lia Ramirez . Todos los
+				eventos son ficticios class "2026"
+			</p>
+		</footer>
+
+		<script src="js/data.js"></script>
+		<script src="js/app.js"></script>
+	</body>
+</html>
